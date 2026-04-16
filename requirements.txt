@@ -18,3 +18,4 @@ langchain-text-splitters
 langchain-pinecone
 langchain-huggingface 
 sentence-transformers
+fastapi-mail
