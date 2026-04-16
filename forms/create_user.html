@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register Migrant</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+        margin: 0;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 40px 20px;
+    }
+
+    .form-container {
+        background: #ffffff;
+        width: 100%;
+        max-width: 1000px;
+        padding: 40px;
+        border-radius: 16px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 30px;
+        color: #333;
+    }
+
+    .section-title {
+        margin-top: 30px;
+        margin-bottom: 15px;
+        font-weight: 600;
+        color: #555;
+        border-bottom: 2px solid #eee;
+        padding-bottom: 5px;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 15px;
+    }
+
+    label {
+        font-size: 14px;
+        font-weight: 500;
+        color: #444;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        margin-top: 5px;
+        transition: 0.3s;
+    }
+
+    input:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 2px rgba(102,126,234,0.2);
+    }
+
+    button {
+        margin-top: 30px;
+        width: 100%;
+        padding: 14px;
+        border: none;
+        border-radius: 10px;
+        background: #667eea;
+        color: white;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #5a67d8;
+    }
+
+    @media (max-width: 600px) {
+        .form-container {
+            padding: 25px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="form-container">
+    <h2>Create User</h2>
+
+    <form id="userForm">
+
+        <!-- Basic Info -->
+        <div class="section-title">Basic Information</div>
+        <div class="grid">
+            <div>
+                <label>Aadhar Number</label>
+                <input type="text" id="aadhar_number" required>
+            </div>
+            <div>
+                <label>Username</label>
+                <input type="text" id="username" required>
+            </div>
+            <div>
+                <label>Email</label>
+                <input type="email" id="email" required>
+            </div>
+            <div>
+                <label>Age</label>
+                <input type="number" id="age">
+            </div>
+            <div>
+                <label>Gender</label>
+                <input type="text" id="gender">
+            </div>
+            <div>
+                <label>Phone</label>
+                <input type="text" id="phone">
+            </div>
+            <div>
+                <label>Current Location</label>
+                <input type="text" id="current_location">
+            </div>
+            <div>
+                <label>Native Place</label>
+                <input type="text" id="native_place">
+            </div>
+        </div>
+
+        <!-- Health Info -->
+        <div class="section-title">Health Information</div>
+        <div class="grid">
+            <div>
+                <label>Blood Group</label>
+                <input type="text" id="blood_group">
+            </div>
+            <div>
+                <label>Chronic Disease</label>
+                <input type="text" id="chronic_disease">
+            </div>
+            <div>
+                <label>Allergies</label>
+                <input type="text" id="allergies">
+            </div>
+            <div>
+                <label>Height (cm)</label>
+                <input type="number" id="height">
+            </div>
+            <div>
+                <label>Weight (kg)</label>
+                <input type="number" id="weight">
+            </div>
+            <div>
+                <label>Blood Pressure</label>
+                <input type="text" id="blood_pressure">
+            </div>
+            <div>
+                <label>Blood Sugar</label>
+                <input type="text" id="blood_sugar">
+            </div>
+        </div>
+
+        <!-- Work Info -->
+        <div class="section-title">Work Information</div>
+        <div class="grid">
+            <div>
+                <label>Occupation</label>
+                <input type="text" id="occupation">
+            </div>
+            <div>
+                <label>Work Hours</label>
+                <input type="number" id="work_hours">
+            </div>
+            <div>
+                <label>Workplace Injury</label>
+                <input type="text" id="workplace_injury">
+            </div>
+        </div>
+
+        <!-- Access & Mental Health -->
+        <div class="section-title">Access & Mental Health</div>
+        <div class="grid">
+            <div>
+                <label>Insurance</label>
+                <input type="text" id="insurance">
+            </div>
+            <div>
+                <label>Stress Level (1-10)</label>
+                <input type="number" id="stress_level" min="1" max="10">
+            </div>
+        </div>
+
+        <button type="submit">Create User</button>
+    </form>
+</div>
+
+<script>
+document.getElementById("userForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const response = await fetch("http://127.0.0.1:8000/user/create_user", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            aadhar_number: document.getElementById("aadhar_number").value || null,
+            username: document.getElementById("username").value || null,
+            email: document.getElementById("email").value || null,
+            age: parseInt(document.getElementById("age").value) || null,
+            gender: document.getElementById("gender").value || null,
+            phone: document.getElementById("phone").value || null,
+            current_location: document.getElementById("current_location").value || null,
+            native_place: document.getElementById("native_place").value || null,
+            blood_group: document.getElementById("blood_group").value || null,
+            chronic_disease: document.getElementById("chronic_disease").value || null,
+            allergies: document.getElementById("allergies").value || null,
+            height: parseFloat(document.getElementById("height").value) || null,
+            weight: parseFloat(document.getElementById("weight").value) || null,
+            blood_pressure: document.getElementById("blood_pressure").value || null,
+            blood_sugar: document.getElementById("blood_sugar").value || null,
+            occupation: document.getElementById("occupation").value || null,
+            work_hours: parseInt(document.getElementById("work_hours").value) || null,
+            workplace_injury: document.getElementById("workplace_injury").value || null,
+            insurance: document.getElementById("insurance").value || null,
+            stress_level: parseInt(document.getElementById("stress_level").value) || null
+        })
+    });
+
+    const data = await response.json();
+    console.log(data);
+
+    if (response.ok) {
+        alert("User created successfully!");
+    } else {
+        alert("Error: " + JSON.stringify(data.detail));
+    }
+});
+</script>
+
+</body>
+</html>

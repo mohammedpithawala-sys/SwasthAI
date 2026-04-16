@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Update Doctor Profile</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+.card {
+    width: 750px;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+h2 {
+    margin: 0;
+    text-align: center;
+    font-weight: 600;
+    color: #222;
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 30px;
+}
+
+.divider {
+    height: 1px;
+    background: #eee;
+    margin-bottom: 30px;
+}
+
+.section-title {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #667eea;
+    margin-bottom: 14px;
+    margin-top: 24px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 20px;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #444;
+    display: block;
+    margin-bottom: 6px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s ease;
+    margin-bottom: 15px;
+    background: #fafafa;
+}
+
+input:focus, select:focus {
+    border-color: #667eea;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(102,126,234,0.15);
+}
+
+button {
+    margin-top: 10px;
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(to right, #667eea, #5a67d8);
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(90,103,216,0.3);
+}
+
+.message {
+    margin-top: 20px;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    display: none;
+}
+
+.success {
+    background-color: #e6f9f0;
+    color: #1e7e34;
+    border: 1px solid #b2f2d7;
+}
+
+.error {
+    background-color: #fdecea;
+    color: #b02a37;
+    border: 1px solid #f5c2c7;
+}
+
+#result {
+    margin-top: 10px;
+    font-size: 13px;
+    color: #555;
+    word-break: break-all;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 560px) {
+    .grid { grid-template-columns: 1fr; }
+    .full { grid-column: 1; }
+    .card { padding: 24px 16px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h2>Update Doctor Profile</h2>
+    <div class="subtitle">Modify doctor details by email</div>
+    <div class="divider"></div>
+
+    <!-- Account Info -->
+    <div class="section-title">🔐 Account Info</div>
+    <div class="grid">
+        <div>
+            <label for="update_email">Email <span style="color:red">*</span></label>
+            <input type="email" id="update_email" placeholder="Enter Doctor Email">
+        </div>
+        <div>
+            <label for="update_username">Username</label>
+            <input type="text" id="update_username" placeholder="Enter Username">
+        </div>
+        <div class="full">
+            <label for="update_password">Password</label>
+            <input type="password" id="update_password" placeholder="Enter New Password">
+        </div>
+    </div>
+
+    <!-- Basic Info -->
+    <div class="section-title">👤 Basic Info</div>
+    <div class="grid">
+        <div>
+            <label for="update_doctor_name">Doctor Name</label>
+            <input type="text" id="update_doctor_name" placeholder="Full Name">
+        </div>
+        <div>
+            <label for="update_age">Age</label>
+            <input type="number" id="update_age" placeholder="Age" min="18" max="100">
+        </div>
+        <div>
+            <label for="update_gender">Gender</label>
+            <select id="update_gender">
+                <option value="">-- Select --</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+        <div>
+            <label for="update_phone">Phone</label>
+            <input type="tel" id="update_phone" placeholder="Phone Number">
+        </div>
+        <div>
+            <label for="update_hospital">Hospital</label>
+            <input type="text" id="update_hospital" placeholder="Hospital Name">
+        </div>
+        <div class="full">
+            <label for="update_clinic_address">Clinic Address</label>
+            <input type="text" id="update_clinic_address" placeholder="Full Clinic Address">
+        </div>
+    </div>
+
+    <!-- Professional Info -->
+    <div class="section-title">🏥 Professional Info</div>
+    <div class="grid">
+        <div>
+            <label for="update_specialization">Specialization</label>
+            <input type="text" id="update_specialization" placeholder="e.g. Cardiology">
+        </div>
+        <div>
+            <label for="update_qualification">Qualification</label>
+            <input type="text" id="update_qualification" placeholder="e.g. MBBS, MD">
+        </div>
+        <div>
+            <label for="update_experience_years">Experience (Years)</label>
+            <input type="number" id="update_experience_years" placeholder="Years of Experience" min="0">
+        </div>
+        <div>
+            <label for="update_license_number">License Number</label>
+            <input type="text" id="update_license_number" placeholder="Medical License No.">
+        </div>
+    </div>
+
+    <!-- Consultation Details -->
+    <div class="section-title">📅 Consultation Details</div>
+    <div class="grid">
+        <div>
+            <label for="update_consultation_fee">Consultation Fee (₹)</label>
+            <input type="number" id="update_consultation_fee" placeholder="e.g. 500" min="0">
+        </div>
+        <div>
+            <label for="update_available_days">Available Days</label>
+            <input type="text" id="update_available_days" placeholder="e.g. Mon-Fri">
+        </div>
+        <div class="full">
+            <label for="update_available_time">Available Time</label>
+            <input type="text" id="update_available_time" placeholder="e.g. 9:00 AM - 5:00 PM">
+        </div>
+    </div>
+
+    <!-- Performance -->
+    <div class="section-title">⭐ Performance</div>
+    <div class="grid">
+        <div>
+            <label for="update_rating">Rating (0–5)</label>
+            <input type="number" id="update_rating" placeholder="e.g. 4.5" min="0" max="5" step="0.1">
+        </div>
+        <div>
+            <label for="update_total_patients">Total Patients</label>
+            <input type="number" id="update_total_patients" placeholder="e.g. 120" min="0">
+        </div>
+    </div>
+
+    <button onclick="updateDoctor()">💾 Update Doctor</button>
+
+    <div id="messageBox" class="message"></div>
+    <div id="result"></div>
+
+</div>
+
+<script>
+async function updateDoctor() {
+
+    const email = document.getElementById("update_email").value.trim();
+
+    if (!email) {
+        alert("Please enter doctor email");
+        return;
+    }
+
+    if (!email.includes("@")) {
+        alert("Please enter a valid email");
+        return;
+    }
+
+    const doctorData = {
+        username:         document.getElementById("update_username").value || null,
+        password:         document.getElementById("update_password").value || null,
+        doctor_name:      document.getElementById("update_doctor_name").value || null,
+        age:              parseInt(document.getElementById("update_age").value) || null,
+        gender:           document.getElementById("update_gender").value || null,
+        phone:            document.getElementById("update_phone").value || null,
+        hospital:         document.getElementById("update_hospital").value || null,
+        clinic_address:   document.getElementById("update_clinic_address").value || null,
+        specialization:   document.getElementById("update_specialization").value || null,
+        qualification:    document.getElementById("update_qualification").value || null,
+        experience_years: parseInt(document.getElementById("update_experience_years").value) || null,
+        license_number:   document.getElementById("update_license_number").value || null,
+        consultation_fee: parseFloat(document.getElementById("update_consultation_fee").value) || null,
+        available_days:   document.getElementById("update_available_days").value || null,
+        available_time:   document.getElementById("update_available_time").value || null,
+        rating:           parseFloat(document.getElementById("update_rating").value) || null,
+        total_patients:   parseInt(document.getElementById("update_total_patients").value) || null
+    };
+
+    try {
+
+        // ✅ Path parameter instead of query parameter
+        const response = await fetch(
+            `http://127.0.0.1:8000/doctor/update_doctor/${encodeURIComponent(email)}`,
+            {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(doctorData)
+            }
+        );
+
+        const result = await response.text();
+
+        const messageBox = document.getElementById("messageBox");
+        messageBox.style.display = "block";
+
+        if (response.ok) {
+            messageBox.className = "message success";
+            messageBox.innerText = "✅ Doctor updated successfully!";
+            document.getElementById("result").textContent = result;
+            alert("Doctor updated successfully!");
+        } else {
+            messageBox.className = "message error";
+            messageBox.innerText = "❌ Update failed. Please check the details.";
+            document.getElementById("result").textContent = result;
+            alert("Update failed");
+        }
+
+    } catch (error) {
+        console.error(error);
+        alert("Server error");
+    }
+}
+</script>
+
+</body>
+</html>

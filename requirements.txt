@@ -1,0 +1,20 @@
+fastapi
+uvicorn
+sqlalchemy
+passlib==1.7.4
+bcrypt==4.0.1
+pydantic==1.10.14
+python-multipart
+jinja2
+langchain 
+langchain-community 
+langchain-openai 
+sentence-transformers 
+pypdf
+python-dotenv
+langchain-cohere cohere
+pinecone
+langchain-text-splitters
+langchain-pinecone
+langchain-huggingface 
+sentence-transformers

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Appointment Successful</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #e8f5e9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: green;
+        }
+
+        p {
+            font-size: 18px;
+        }
+
+        .btn {
+            margin-top: 15px;
+            padding: 10px 15px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>✅ Appointment Successful!</h2>
+
+    <p><strong>Patient:</strong> {{ patient_name }}</p>
+    <p><strong>Doctor:</strong> {{ doctor_name }}</p>
+
+    <p>Your appointment has been booked successfully.</p>
+
+    <a href="/book" class="btn">Book Another</a>
+</div>
+
+</body>
+</html>

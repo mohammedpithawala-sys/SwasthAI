@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Delete User</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 480px;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+h2 {
+    margin: 0;
+    text-align: center;
+    font-weight: 600;
+    color: #222;
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 30px;
+}
+
+.divider {
+    height: 1px;
+    background: #eee;
+    margin: 20px 0 30px 0;
+}
+
+label {
+    font-size: 14px;
+    color: #444;
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    font-size: 14px;
+    transition: 0.3s ease;
+    outline: none;
+}
+
+input:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+}
+
+.btn-delete {
+    margin-top: 30px;
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(to right, #ff416c, #ff4b2b);
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.btn-delete:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 75, 43, 0.3);
+}
+
+.message {
+    margin-top: 20px;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    display: none;
+}
+
+.success {
+    background-color: #e6f9f0;
+    color: #1e7e34;
+    border: 1px solid #b2f2d7;
+}
+
+.error {
+    background-color: #fdecea;
+    color: #b02a37;
+    border: 1px solid #f5c2c7;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Delete User</h2>
+    <div class="subtitle">Remove a user permanently from the system</div>
+    <div class="divider"></div>
+
+    <label for="delete_aadhar">Aadhar Number</label>
+    <input type="text" id="delete_aadhar" placeholder="Enter Aadhar Number">
+
+    <button class="btn-delete" onclick="deleteUser()">Delete User</button>
+
+    <div id="messageBox" class="message"></div>
+</div>
+
+<script>
+async function deleteUser() {
+
+    const aadhar = document.getElementById("delete_aadhar").value;
+    const messageBox = document.getElementById("messageBox");
+
+    // validation
+    if(!aadhar){
+        alert("Please enter Aadhar number");
+        return;
+    }
+
+
+
+    const response = await fetch(
+        `http://127.0.0.1:8000/user/delete_user?aadhar=${encodeURIComponent(aadhar)}`,
+        {
+            method: "DELETE"
+        }
+    );
+
+    messageBox.style.display = "block";
+
+    if (response.ok) {
+        messageBox.className = "message success";
+        messageBox.innerText = "User deleted successfully!";
+    } else {
+        messageBox.className = "message error";
+        messageBox.innerText = "Delete failed. Please check the Aadhar number.";
+    }
+}
+</script>
+
+</body>
+</html>

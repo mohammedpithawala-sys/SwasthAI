@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register Doctor</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+}
+
+body{
+    margin:0;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px 20px;
+}
+
+.form-container{
+    background:#ffffff;
+    width:100%;
+    max-width:1000px;
+    padding:40px;
+    border-radius:16px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.15);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:30px;
+    color:#333;
+}
+
+.section-title{
+    margin-top:30px;
+    margin-bottom:15px;
+    font-weight:600;
+    color:#555;
+    border-bottom:2px solid #eee;
+    padding-bottom:5px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+}
+
+label{
+    font-size:14px;
+    font-weight:500;
+    color:#444;
+}
+
+input{
+    width:100%;
+    padding:10px 12px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    margin-top:5px;
+}
+
+input:focus{
+    outline:none;
+    border-color:#667eea;
+    box-shadow:0 0 0 2px rgba(102,126,234,0.2);
+}
+
+button{
+    margin-top:30px;
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#667eea;
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#5a67d8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="form-container">
+
+<h2>Create Doctor</h2>
+
+<form id="doctorForm">
+
+<div class="section-title">Basic Information</div>
+
+<div class="grid">
+
+<div>
+<label>Username</label>
+<input type="text" id="username" required>
+</div>
+
+<div>
+<label>Password</label>
+<input type="password" id="password" required>
+</div>
+
+<div>
+<label>Doctor Name</label>
+<input type="text" id="doctor_name" required>
+</div>
+
+<div>
+<label>Email</label>
+<input type="email" id="email" required>
+</div>
+
+<div>
+<label>Age</label>
+<input type="number" id="age">
+</div>
+
+<div>
+<label>Gender</label>
+<input type="text" id="gender">
+</div>
+
+<div>
+<label>Phone</label>
+<input type="text" id="phone">
+</div>
+
+<div>
+<label>Hospital</label>
+<input type="text" id="hospital">
+</div>
+
+<div>
+<label>Clinic Address</label>
+<input type="text" id="clinic_address">
+</div>
+
+</div>
+
+<div class="section-title">Professional Information</div>
+
+<div class="grid">
+
+<div>
+<label>Specialization</label>
+<input type="text" id="specialization">
+</div>
+
+<div>
+<label>Qualification</label>
+<input type="text" id="qualification">
+</div>
+
+<div>
+<label>Experience (Years)</label>
+<input type="number" id="experience_years">
+</div>
+
+<div>
+<label>License Number</label>
+<input type="text" id="license_number">
+</div>
+
+</div>
+
+<div class="section-title">Consultation Details</div>
+
+<div class="grid">
+
+<div>
+<label>Consultation Fee</label>
+<input type="number" id="consultation_fee">
+</div>
+
+<div>
+<label>Available Days</label>
+<input type="text" id="available_days">
+</div>
+
+<div>
+<label>Available Time</label>
+<input type="text" id="available_time">
+</div>
+
+</div>
+
+<div class="section-title">Performance</div>
+
+<div class="grid">
+
+<div>
+<label>Rating</label>
+<input type="number" step="0.1" id="rating">
+</div>
+
+<div>
+<label>Total Patients</label>
+<input type="number" id="total_patients">
+</div>
+
+</div>
+
+<button type="submit">Create Doctor</button>
+
+</form>
+</div>
+
+<script>
+
+document.getElementById("doctorForm").addEventListener("submit", async function(e){
+    e.preventDefault();
+
+    const username = document.getElementById("username").value;
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+    const doctor_name = document.getElementById("doctor_name").value;
+
+    if(!username || !email || !password || !doctor_name){
+        alert("Username, Password, Doctor Name and Email are required!");
+        return;
+    }
+
+    const response = await fetch("http://127.0.0.1:8000/doctor/create_doctor", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+
+            username: document.getElementById("username").value,
+            password: document.getElementById("password").value,
+
+            doctor_name: document.getElementById("doctor_name").value,
+            email: document.getElementById("email").value,
+            age: parseInt(document.getElementById("age").value),
+            gender: document.getElementById("gender").value,
+            phone: document.getElementById("phone").value,
+            hospital: document.getElementById("hospital").value,
+            clinic_address: document.getElementById("clinic_address").value,
+
+            specialization: document.getElementById("specialization").value,
+            qualification: document.getElementById("qualification").value,
+            experience_years: parseInt(document.getElementById("experience_years").value),
+            license_number: document.getElementById("license_number").value,
+
+            consultation_fee: parseFloat(document.getElementById("consultation_fee").value),
+            available_days: document.getElementById("available_days").value,
+            available_time: document.getElementById("available_time").value,
+
+            rating: parseFloat(document.getElementById("rating").value),
+            total_patients: parseInt(document.getElementById("total_patients").value)
+
+        })
+    });
+
+    const data = await response.json();
+    console.log(data);
+
+    if(response.ok){
+        alert("Doctor created successfully!");
+    } else {
+        alert("Error creating doctor");
+    }
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Update User</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+        margin: 0;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 40px 20px;
+    }
+
+    .form-container {
+        background: #ffffff;
+        width: 100%;
+        max-width: 1000px;
+        padding: 40px;
+        border-radius: 16px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 30px;
+        color: #333;
+    }
+
+    .section-title {
+        margin-top: 30px;
+        margin-bottom: 15px;
+        font-weight: 600;
+        color: #555;
+        border-bottom: 2px solid #eee;
+        padding-bottom: 5px;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 15px;
+    }
+
+    label {
+        font-size: 14px;
+        font-weight: 500;
+        color: #444;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        margin-top: 5px;
+        transition: 0.3s;
+    }
+
+    input:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 2px rgba(102,126,234,0.2);
+    }
+
+    .aadhar-section {
+        background: #f8f9ff;
+        border: 1px solid #e0e4ff;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 10px;
+    }
+
+    button {
+        margin-top: 30px;
+        width: 100%;
+        padding: 14px;
+        border: none;
+        border-radius: 10px;
+        background: #667eea;
+        color: white;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #5a67d8;
+    }
+
+    #result {
+        margin-top: 20px;
+        padding: 12px;
+        border-radius: 10px;
+        font-size: 14px;
+        display: none;
+        background: #e6f9f0;
+        color: #1e7e34;
+        border: 1px solid #b2f2d7;
+    }
+
+    @media (max-width: 600px) {
+        .form-container {
+            padding: 25px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="form-container">
+    <h2>Update User</h2>
+
+    <!-- Aadhar -->
+    <div class="aadhar-section">
+        <label>Aadhar Number <span style="color:red">*</span></label>
+        <input type="text" id="update_aadhar" placeholder="Enter Aadhar Number to identify user" required>
+    </div>
+
+    <!-- Basic Info -->
+    <div class="section-title">Basic Information</div>
+    <div class="grid">
+        <div>
+            <label>Username</label>
+            <input type="text" id="update_username">
+        </div>
+        <div>
+            <label>Email</label>
+            <input type="email" id="update_email">
+        </div>
+        <div>
+            <label>Age</label>
+            <input type="number" id="update_age">
+        </div>
+        <div>
+            <label>Gender</label>
+            <input type="text" id="update_gender">
+        </div>
+        <div>
+            <label>Phone</label>
+            <input type="text" id="update_phone">
+        </div>
+        <div>
+            <label>Current Location</label>
+            <input type="text" id="update_current_location">
+        </div>
+        <div>
+            <label>Native Place</label>
+            <input type="text" id="update_native_place">
+        </div>
+    </div>
+
+    <!-- Health Info -->
+    <div class="section-title">Health Information</div>
+    <div class="grid">
+        <div>
+            <label>Blood Group</label>
+            <input type="text" id="update_blood_group">
+        </div>
+        <div>
+            <label>Chronic Disease</label>
+            <input type="text" id="update_chronic_disease">
+        </div>
+        <div>
+            <label>Allergies</label>
+            <input type="text" id="update_allergies">
+        </div>
+        <div>
+            <label>Height (cm)</label>
+            <input type="number" id="update_height">
+        </div>
+        <div>
+            <label>Weight (kg)</label>
+            <input type="number" id="update_weight">
+        </div>
+        <div>
+            <label>Blood Pressure</label>
+            <input type="text" id="update_blood_pressure">
+        </div>
+        <div>
+            <label>Blood Sugar</label>
+            <input type="text" id="update_blood_sugar">
+        </div>
+    </div>
+
+    <!-- Work Info -->
+    <div class="section-title">Work Information</div>
+    <div class="grid">
+        <div>
+            <label>Occupation</label>
+            <input type="text" id="update_occupation">
+        </div>
+        <div>
+            <label>Work Hours</label>
+            <input type="number" id="update_work_hours">
+        </div>
+        <div>
+            <label>Workplace Injury</label>
+            <input type="text" id="update_workplace_injury">
+        </div>
+    </div>
+
+    <!-- Access & Mental Health -->
+    <div class="section-title">Access & Mental Health</div>
+    <div class="grid">
+        <div>
+            <label>Insurance</label>
+            <input type="text" id="update_insurance">
+        </div>
+        <div>
+            <label>Stress Level (1-10)</label>
+            <input type="number" id="update_stress_level" min="1" max="10">
+        </div>
+    </div>
+
+    <button onclick="updateUser()">Update User</button>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+async function updateUser() {
+
+    const aadhar = document.getElementById("update_aadhar").value;
+
+    if (!aadhar) {
+        alert("Please enter Aadhar number");
+        return;
+    }
+
+    const userData = {
+        aadhar_number: aadhar,
+        username: document.getElementById("update_username").value || null,
+        email: document.getElementById("update_email").value || null,
+        age: parseInt(document.getElementById("update_age").value) || null,
+        gender: document.getElementById("update_gender").value || null,
+        phone: document.getElementById("update_phone").value || null,
+        current_location: document.getElementById("update_current_location").value || null,
+        native_place: document.getElementById("update_native_place").value || null,
+        blood_group: document.getElementById("update_blood_group").value || null,
+        chronic_disease: document.getElementById("update_chronic_disease").value || null,
+        allergies: document.getElementById("update_allergies").value || null,
+        height: parseFloat(document.getElementById("update_height").value) || null,
+        weight: parseFloat(document.getElementById("update_weight").value) || null,
+        blood_pressure: document.getElementById("update_blood_pressure").value || null,
+        blood_sugar: document.getElementById("update_blood_sugar").value || null,
+        occupation: document.getElementById("update_occupation").value || null,
+        work_hours: parseInt(document.getElementById("update_work_hours").value) || null,
+        workplace_injury: document.getElementById("update_workplace_injury").value || null,
+        insurance: document.getElementById("update_insurance").value || null,
+        stress_level: parseInt(document.getElementById("update_stress_level").value) || null
+    };
+
+    try {
+        const response = await fetch(
+            `http://127.0.0.1:8000/user/update_user?aadhar=${encodeURIComponent(aadhar)}`,
+            {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(userData)
+            }
+        );
+
+        const result = await response.text();
+        const resultBox = document.getElementById("result");
+        resultBox.style.display = "block";
+
+        if (response.ok) {
+            resultBox.style.background = "#e6f9f0";
+            resultBox.style.color = "#1e7e34";
+            resultBox.style.border = "1px solid #b2f2d7";
+            resultBox.textContent = "User updated successfully!";
+        } else {
+            resultBox.style.background = "#fdecea";
+            resultBox.style.color = "#b02a37";
+            resultBox.style.border = "1px solid #f5c2c7";
+            resultBox.textContent = "Update failed: " + result;
+        }
+
+    } catch (error) {
+        console.error(error);
+        alert("Server error");
+    }
+}
+</script>
+
+</body>
+</html>

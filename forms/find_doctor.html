@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Find Doctor Profile</title>
+
+<style>
+*{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+font-family:"Segoe UI",Tahoma,Geneva,Verdana,sans-serif;
+background:linear-gradient(135deg,#667eea,#764ba2);
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+}
+
+.card{
+width:650px;
+background:#ffffff;
+padding:40px;
+border-radius:16px;
+box-shadow:0 15px 40px rgba(0,0,0,0.15);
+animation:fadeIn 0.4s ease-in-out;
+}
+
+h2{
+margin:0;
+text-align:center;
+font-weight:600;
+color:#222;
+}
+
+.subtitle{
+text-align:center;
+font-size:14px;
+color:#777;
+margin-bottom:30px;
+}
+
+.divider{
+height:1px;
+background:#eee;
+margin-bottom:30px;
+}
+
+label{
+font-size:14px;
+font-weight:500;
+color:#444;
+display:block;
+margin-bottom:8px;
+}
+
+input{
+width:100%;
+padding:12px 14px;
+border-radius:10px;
+border:1px solid #ddd;
+font-size:14px;
+outline:none;
+transition:0.3s ease;
+}
+
+input:focus{
+border-color:#667eea;
+box-shadow:0 0 0 3px rgba(102,126,234,0.15);
+}
+
+button{
+margin-top:20px;
+width:100%;
+padding:14px;
+border-radius:12px;
+border:none;
+background:linear-gradient(to right,#667eea,#5a67d8);
+color:white;
+font-size:15px;
+font-weight:600;
+cursor:pointer;
+transition:0.3s ease;
+}
+
+button:hover{
+transform:translateY(-2px);
+box-shadow:0 8px 20px rgba(90,103,216,0.3);
+}
+
+.result-box{
+margin-top:30px;
+background:#f8f9fc;
+border:1px solid #e6e8f0;
+border-radius:12px;
+padding:20px;
+max-height:300px;
+overflow-y:auto;
+font-size:13px;
+color:#333;
+white-space:pre-wrap;
+word-wrap:break-word;
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(10px);}
+to{opacity:1;transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>Find Doctor Profile</h2>
+<div class="subtitle">Search and view doctor details</div>
+<div class="divider"></div>
+
+<label for="find_username">Doctor Username</label>
+<input type="text" id="find_username" placeholder="Enter Doctor Username">
+
+<button onclick="findDoctor()">Find Profile</button>
+
+<div class="result-box">
+<pre id="findResult" style="margin:0;"></pre>
+</div>
+
+</div>
+
+<script>
+
+async function findDoctor(){
+
+const username = document.getElementById("find_username").value;
+
+// simple validation
+if(!username){
+alert("Please enter username");
+return;
+}
+
+const response = await fetch(
+`http://127.0.0.1:8000/doctor/find_doctor/${encodeURIComponent(username)}`
+);
+
+if(response.ok){
+
+const data = await response.json();
+
+document.getElementById("findResult").textContent =
+JSON.stringify(data, null, 2);
+
+}
+else{
+alert("Doctor not found");
+}
+
+}
+
+</script>
+
+</body>
+</html>

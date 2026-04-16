@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>First Aid Assistant</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background-color: #f9fafb;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+.chat-header {
+    background-color: #2563eb;
+    color: white;
+    padding: 18px 30px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* Query display */
+.query-box {
+    padding: 20px 15%;
+    background: #eef2ff;
+    font-size: 15px;
+}
+
+/* Chat Area */
+.chat-box {
+    flex: 1;
+    padding: 40px 15%;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Assistant message */
+.message {
+    background: white;
+    padding: 18px 22px;
+    border-radius: 12px;
+    line-height: 1.6;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    font-size: 15px;
+    white-space: pre-wrap;
+}
+
+/* Source section */
+.source-box {
+    background: #f3f4f6;
+    padding: 15px 22px;
+    border-radius: 10px;
+    font-size: 14px;
+    color: #4b5563;
+}
+
+.source-title {
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+/* Input area fixed bottom */
+.input-container {
+    padding: 20px 15%;
+    background: white;
+    border-top: 1px solid #e5e7eb;
+}
+
+form {
+    display: flex;
+    gap: 12px;
+}
+
+input {
+    flex: 1;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid #d1d5db;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+button {
+    padding: 14px 22px;
+    border-radius: 10px;
+    border: none;
+    background-color: #2563eb;
+    color: white;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+button:hover {
+    background-color: #1d4ed8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="chat-header">
+    🩺 First Aid Assistant
+</div>
+
+<!-- Show User Query -->
+{% if query %}
+<div class="query-box">
+    <strong>Your Question:</strong><br>
+    {{ query }}
+</div>
+{% endif %}
+
+<div class="chat-box">
+    
+    {% if answer %}
+        <div class="message">
+            {{ answer }}
+        </div>
+    {% else %}
+        <div class="message">
+            Ask a first aid question to get started.
+        </div>
+    {% endif %}
+
+    {% if sources %}
+        <div class="source-box">
+            <div class="source-title">Sources</div>
+            <ul>
+                {% for source in sources %}
+                    <li>{{ source }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+</div>
+
+<div class="input-container">
+    <form method="POST" action="/first-aid-query">
+        <input type="text" name="query" placeholder="Type your first aid question..." required>
+        <button type="submit">Send</button>
+    </form>
+</div>
+
+</body>
+</html>

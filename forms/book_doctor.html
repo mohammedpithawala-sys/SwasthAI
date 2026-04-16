@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Doctor</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            width: 60%;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 40px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .doctor {
+            border: 1px solid #ddd;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        button {
+            padding: 10px 15px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input[type="text"] {
+            padding: 8px;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Book a Doctor</h2>
+
+    <form action="/associate" method="post">
+
+        <!-- Aadhar Number -->
+        <label><strong>Enter Aadhar Number:</strong></label>
+        <input 
+            type="text" 
+            name="aadhar_number" 
+            required 
+            placeholder="Enter 12-digit Aadhar Number"
+        >
+
+        <h3>Select a Doctor:</h3>
+
+        {% for doctor in doctor_data %}
+        <div class="doctor">
+            <input type="radio" name="doctor_id" value="{{ doctor.id }}" required>
+
+            <div>
+                <p><strong>Name:</strong> {{ doctor.doctor_name }}</p>
+                <p><strong>Specialization:</strong> {{ doctor.specialization }}</p>
+            </div>
+        </div>
+        {% endfor %}
+
+        <br>
+        <button type="submit">Book Appointment</button>
+
+    </form>
+</div>
+
+</body>
+</html>

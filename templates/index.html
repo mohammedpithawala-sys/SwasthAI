@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Digital Health Record Management System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --blue-deep:   #0a4fa3;
+    --blue-mid:    #1a6fd4;
+    --blue-bright: #2f8de4;
+    --blue-light:  #e8f2fc;
+    --blue-pale:   #f0f7ff;
+    --accent:      #00b4d8;
+    --white:       #ffffff;
+    --text-dark:   #0d1b2e;
+    --text-mid:    #3d5166;
+    --text-soft:   #7a92a8;
+    --border:      #d4e5f7;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    position: fixed;
+    top: 0; width: 100%;
+    padding: 0 60px;
+    height: 68px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(16px);
+    z-index: 1000;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 20px rgba(10,79,163,0.06);
+}
+
+.navbar-brand { display: flex; align-items: center; gap: 12px; }
+
+.brand-icon {
+    width: 36px; height: 36px;
+    background: var(--blue-mid);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+}
+
+.navbar h1 {
+    font-family: 'Merriweather', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--blue-deep);
+}
+
+.nav-links { display: flex; align-items: center; gap: 6px; }
+
+.nav-links a {
+    color: var(--text-mid);
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.nav-links a:hover { background: var(--blue-light); color: var(--blue-deep); }
+
+.nav-links a.nav-cta {
+    background: var(--blue-mid);
+    color: white;
+    margin-left: 8px;
+}
+
+.nav-links a.nav-cta:hover { background: var(--blue-deep); }
+
+/* ===== HERO ===== */
+.hero {
+    min-height: 100vh;
+    padding: 100px 60px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+    background: var(--blue-pale);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    right: -80px; top: -80px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(47,141,228,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: floatBlob 8s ease-in-out infinite;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    left: -100px; bottom: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(0,180,216,0.09) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: floatBlob 8s ease-in-out 2s infinite reverse;
+}
+
+@keyframes floatBlob {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50%       { transform: translateY(-30px) scale(1.05); }
+}
+
+.hero-content { position: relative; z-index: 2; }
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    padding: 7px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--blue-mid);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    box-shadow: 0 2px 12px rgba(10,79,163,0.08);
+}
+
+.badge-dot {
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: blink 2s ease-in-out infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.3; }
+}
+
+.hero-content h2 {
+    font-family: 'Merriweather', serif;
+    font-size: 44px;
+    font-weight: 900;
+    line-height: 1.2;
+    color: var(--text-dark);
+    margin-bottom: 22px;
+}
+
+.hero-content h2 em {
+    font-style: normal;
+    color: var(--blue-mid);
+    position: relative;
+    display: inline-block;
+}
+
+.hero-content h2 em::after {
+    content: '';
+    position: absolute;
+    bottom: 2px; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--blue-bright), var(--accent));
+    border-radius: 2px;
+    opacity: 0.4;
+}
+
+.hero-content p {
+    color: var(--text-mid);
+    line-height: 1.85;
+    font-size: 16px;
+    margin-bottom: 38px;
+    max-width: 500px;
+}
+
+.hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; }
+
+.hero-buttons a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 15px 30px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    transition: all 0.3s;
+}
+
+.primary-btn {
+    background: var(--blue-mid);
+    color: white;
+    box-shadow: 0 8px 30px rgba(26,111,212,0.35);
+}
+
+.primary-btn:hover {
+    background: var(--blue-deep);
+    transform: translateY(-3px);
+    box-shadow: 0 14px 40px rgba(26,111,212,0.45);
+}
+
+.secondary-btn {
+    background: white;
+    color: var(--blue-mid);
+    border: 2px solid var(--border);
+}
+
+.secondary-btn:hover {
+    border-color: var(--blue-mid);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(10,79,163,0.1);
+}
+
+/* Hero visual cards */
+.hero-visual {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.info-card {
+    background: white;
+    border-radius: 18px;
+    padding: 24px 26px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 24px rgba(10,79,163,0.07);
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    opacity: 0;
+    animation: slideIn 0.8s ease forwards;
+}
+
+.info-card:hover { transform: translateX(6px); transition: transform 0.3s; }
+.info-card:nth-child(1) { animation-delay: 0.2s; }
+.info-card:nth-child(2) { animation-delay: 0.4s; margin-left: 30px; }
+.info-card:nth-child(3) { animation-delay: 0.6s; }
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(30px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+.info-icon {
+    width: 48px; height: 48px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.ic-blue  { background: var(--blue-light); }
+.ic-teal  { background: #e0f7fa; }
+.ic-green { background: #e8f5e9; }
+
+.info-card h4 {
+    font-size: 15px; font-weight: 700;
+    color: var(--text-dark); margin-bottom: 4px;
+}
+
+.info-card p { font-size: 13px; color: var(--text-soft); line-height: 1.55; }
+
+/* ===== WHY SECTION ===== */
+.why-section {
+    background: white;
+    padding: 100px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.section-label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+}
+
+.why-text h3 {
+    font-family: 'Merriweather', serif;
+    font-size: 32px;
+    color: var(--text-dark);
+    margin-bottom: 20px;
+    line-height: 1.35;
+}
+
+.why-text p {
+    color: var(--text-mid);
+    line-height: 1.85;
+    font-size: 15px;
+    margin-bottom: 16px;
+}
+
+.why-pillars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.pillar {
+    background: var(--blue-pale);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px 20px;
+    transition: 0.3s;
+    cursor: default;
+}
+
+.pillar:hover {
+    background: var(--blue-light);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(10,79,163,0.08);
+}
+
+.pillar-icon { font-size: 26px; margin-bottom: 10px; }
+.pillar h4  { font-size: 14px; color: var(--blue-deep); font-weight: 700; margin-bottom: 6px; }
+.pillar p   { font-size: 13px; color: var(--text-soft); line-height: 1.6; }
+
+/* ===== FEATURES ===== */
+.section {
+    padding: 100px 60px;
+    text-align: center;
+    background: var(--blue-pale);
+}
+
+.section h3 {
+    font-family: 'Merriweather', serif;
+    font-size: 32px;
+    margin-bottom: 14px;
+    color: var(--text-dark);
+}
+
+.section .sub {
+    color: var(--text-soft);
+    max-width: 540px;
+    margin: 0 auto 52px;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.card {
+    background: white;
+    border-radius: 20px;
+    padding: 36px 28px;
+    transition: all 0.35s;
+    border: 1px solid var(--border);
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-stripe {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--blue-mid), var(--accent));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+}
+
+.card:hover .card-stripe { transform: scaleX(1); }
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 50px rgba(10,79,163,0.1);
+}
+
+.card-icon {
+    width: 54px; height: 54px;
+    background: var(--blue-light);
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.card h4 { margin-bottom: 10px; color: var(--text-dark); font-size: 17px; font-weight: 700; }
+.card p  { color: var(--text-soft); font-size: 14px; line-height: 1.7; }
+
+/* ===== SDG ===== */
+.sdg-section {
+    background: var(--blue-deep);
+    padding: 100px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.sdg-section::before {
+    content: '';
+    position: absolute;
+    top: -150px; right: -150px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    border: 60px solid rgba(255,255,255,0.04);
+}
+
+.sdg-section .section-label { color: var(--accent); }
+
+.sdg-section h3 {
+    font-family: 'Merriweather', serif;
+    font-size: 32px;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.sdg-section .sub {
+    color: rgba(255,255,255,0.55);
+    max-width: 520px;
+    margin: 0 auto 52px;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.sdg-cards {
+    display: flex;
+    justify-content: center;
+    gap: 26px;
+    flex-wrap: wrap;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.sdg {
+    padding: 30px 28px;
+    border-radius: 20px;
+    width: 240px;
+    font-weight: 700;
+    font-size: 15px;
+    transition: 0.3s;
+    color: white;
+    text-align: left;
+}
+
+.sdg:hover { transform: translateY(-8px) scale(1.02); }
+
+.sdg-num {
+    font-family: 'Merriweather', serif;
+    font-size: 42px;
+    font-weight: 900;
+    opacity: 0.35;
+    line-height: 1;
+    margin-bottom: 10px;
+}
+
+.sdg-title {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 8px;
+}
+
+.sdg3  { background: linear-gradient(135deg, #1a7a3c, #28a745); box-shadow: 0 10px 30px rgba(26,122,60,0.3); }
+.sdg8  { background: linear-gradient(135deg, #556b2f, #7cb342); box-shadow: 0 10px 30px rgba(85,107,47,0.3); }
+.sdg10 { background: linear-gradient(135deg, #c0392b, #e74c3c); box-shadow: 0 10px 30px rgba(192,57,43,0.3); }
+
+/* ===== FOOTER ===== */
+.footer {
+    background: #060f1e;
+    padding: 36px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.footer-brand { font-family: 'Merriweather', serif; color: white; font-size: 14px; font-weight: 700; }
+.footer-copy  { color: #3d5166; font-size: 13px; }
+.footer-copy span { color: var(--accent); }
+
+@media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; }
+    .hero-visual { display: none; }
+    .hero-content h2 { font-size: 30px; }
+    .why-section { grid-template-columns: 1fr; padding: 70px 24px; gap: 40px; }
+    .section, .sdg-section { padding: 70px 24px; }
+    .navbar { padding: 0 24px; }
+    .footer { padding: 28px 24px; flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="navbar-brand">
+        <div class="brand-icon">🏥</div>
+        <h1>Digital Health Record System</h1>
+    </div>
+    <div class="nav-links">
+        <a href="/user/create">Register</a>
+        <a href="/user/find">Find</a>
+        <a href="/user/update">Update</a>
+        <a href="/user/delete">Delete</a>
+        <a href="/FirstAidModel" class="nav-cta">First Aid Assistant</a>
+    </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+    <div class="hero-content">
+        <div class="hero-badge">
+            <div class="badge-dot"></div>
+            Maharashtra Health Initiative · 2026
+        </div>
+        <h2>Healthcare for Every <em>Migrant Worker</em> in Maharashtra</h2>
+        <p>
+            A secure, centralized digital platform ensuring migrant workers receive 
+            continuous, equitable, and dignified medical care — wherever they are across the state.
+        </p>
+        <div class="hero-buttons">
+            <a href="/user/create" class="primary-btn">➕ Register Worker</a>
+            <a href="/user/find" class="secondary-btn">🔍 Search Record</a>
+        </div>
+    </div>
+
+    <div class="hero-visual">
+        <div class="info-card">
+            <div class="info-icon ic-blue">📋</div>
+            <div>
+                <h4>Centralized Health Records</h4>
+                <p>One persistent digital identity for every migrant worker, accessible across all healthcare points in Maharashtra.</p>
+            </div>
+        </div>
+        <div class="info-card">
+            <div class="info-icon ic-teal">🔒</div>
+            <div>
+                <h4>Privacy Protected</h4>
+                <p>Data encrypted and accessible only by authorized medical personnel and the worker themselves.</p>
+            </div>
+        </div>
+        <div class="info-card">
+            <div class="info-icon ic-green">⚡</div>
+            <div>
+                <h4>Real-Time Updates</h4>
+                <p>Diagnoses, prescriptions, and reports synced instantly across facilities statewide.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- WHY IT MATTERS -->
+<div class="why-section">
+    <div class="why-text">
+        <div class="section-label">Why This Matters</div>
+        <h3>Bridging the Healthcare Gap for Migrant Workers</h3>
+        <p>
+            Maharashtra hosts over 35 lakh inter-state migrant workers — yet most remain invisible to the 
+            formal healthcare system. Lost records, language barriers, and lack of documentation 
+            leave them without the care they deserve.
+        </p>
+        <p>
+            This platform gives every worker a persistent, portable digital health identity — 
+            accessible across hospitals, clinics, and wellness centers statewide.
+        </p>
+    </div>
+    <div class="why-pillars">
+        <div class="pillar">
+            <div class="pillar-icon">🏥</div>
+            <h4>Continuous Care</h4>
+            <p>Health records travel with the worker, not stay with one clinic.</p>
+        </div>
+        <div class="pillar">
+            <div class="pillar-icon">🌐</div>
+            <h4>Multilingual Ready</h4>
+            <p>Designed to serve workers across language and cultural barriers.</p>
+        </div>
+        <div class="pillar">
+            <div class="pillar-icon">📊</div>
+            <h4>Complete History</h4>
+            <p>Full medical, occupational and prescription history in one place.</p>
+        </div>
+        <div class="pillar">
+            <div class="pillar-icon">🤝</div>
+            <h4>Worker Dignity</h4>
+            <p>Ensuring equal access to healthcare regardless of origin or status.</p>
+        </div>
+    </div>
+</div>
+
+<!-- FEATURES -->
+<div class="section">
+    <div class="section-label">What We Offer</div>
+    <h3>Core Functionalities</h3>
+    <p class="sub">Everything needed to manage health records securely, efficiently and compassionately.</p>
+    <div class="features">
+        <div class="card">
+            <div class="card-stripe"></div>
+            <div class="card-icon">📋</div>
+            <h4>Create Records</h4>
+            <p>Digitally register migrant workers and maintain structured, complete health profiles from day one.</p>
+        </div>
+        <div class="card">
+            <div class="card-stripe"></div>
+            <div class="card-icon">🔍</div>
+            <h4>Find Records</h4>
+            <p>Instant retrieval of medical history, diagnoses, prescriptions and occupational data.</p>
+        </div>
+        <div class="card">
+            <div class="card-stripe"></div>
+            <div class="card-icon">✏️</div>
+            <h4>Update Records</h4>
+            <p>Ensure continuity of care through real-time additions and modifications to any health record.</p>
+        </div>
+        <div class="card">
+            <div class="card-stripe"></div>
+            <div class="card-icon">🛡️</div>
+            <h4>Secure & Reliable</h4>
+            <p>Privacy-focused digital infrastructure built to protect the most sensitive personal data.</p>
+        </div>
+    </div>
+</div>
+
+<!-- SDG -->
+<div class="sdg-section">
+    <div class="section-label">Our Mission Alignment</div>
+    <h3>Aligned with Sustainable Development Goals</h3>
+    <p class="sub">Built to directly advance the UN's global framework for a healthier, more equitable world.</p>
+    <div class="sdg-cards">
+        <div class="sdg sdg3">
+            <div class="sdg-num">3</div>
+            <div class="sdg-title">SDG Goal</div>
+            Good Health & Well-being
+        </div>
+        <div class="sdg sdg8">
+            <div class="sdg-num">8</div>
+            <div class="sdg-title">SDG Goal</div>
+            Decent Work & Economic Growth
+        </div>
+        <div class="sdg sdg10">
+            <div class="sdg-num">10</div>
+            <div class="sdg-title">SDG Goal</div>
+            Reduced Inequalities
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    <div class="footer-brand">🏥 Digital Health Record System</div>
+    <div class="footer-copy">© 2026 <span>Maharashtra Initiative</span> · All rights reserved</div>
+</div>
+
+</body>
+</html>
