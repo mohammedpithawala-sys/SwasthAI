@@ -14,9 +14,9 @@ router = APIRouter()
 templates = Jinja2Templates(directory="templates")
 
 conf = ConnectionConfig(
-    MAIL_USERNAME="mpithawal@gmail.com",
-    MAIL_PASSWORD="adts hmgg xhot rfqz",
-    MAIL_FROM="mpithawal@gmail.com",
+    MAIL_USERNAME="", 
+    MAIL_PASSWORD="",
+    MAIL_FROM="",
     MAIL_PORT=587,
     MAIL_SERVER="smtp.gmail.com",
     MAIL_STARTTLS=True,
