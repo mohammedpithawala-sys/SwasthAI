@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Digital Health Record Management System</title>
+<title>SwastAI – Digital Health Record Management System</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
 
@@ -57,11 +57,26 @@ body {
     font-size: 18px;
 }
 
-.navbar h1 {
+.navbar-brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.brand-name {
     font-family: 'Merriweather', serif;
-    font-size: 15px;
-    font-weight: 700;
+    font-size: 17px;
+    font-weight: 900;
     color: var(--blue-deep);
+    letter-spacing: -0.3px;
+}
+
+.brand-sub {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-soft);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
 }
 
 .nav-links { display: flex; align-items: center; gap: 6px; }
@@ -85,6 +100,107 @@ body {
 }
 
 .nav-links a.nav-cta:hover { background: var(--blue-deep); }
+
+/* ===== DROPDOWN ===== */
+.dropdown {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.dropdown-toggle {
+    color: var(--text-mid);
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    border: none;
+    background: none;
+    font-family: 'Nunito', sans-serif;
+    height: 36px;
+}
+
+.dropdown-toggle:hover { background: var(--blue-light); color: var(--blue-deep); }
+
+.dropdown-toggle .chevron {
+    font-size: 10px;
+    transition: transform 0.2s;
+    display: inline-block;
+}
+
+.dropdown:hover .chevron { transform: rotate(180deg); }
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 12px 40px rgba(10,79,163,0.12);
+    min-width: 210px;
+    padding: 8px;
+    z-index: 2000;
+    animation: fadeDown 0.18s ease;
+}
+
+@keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.dropdown:hover .dropdown-menu,
+.dropdown:focus-within .dropdown-menu { display: block; }
+
+.dropdown-menu a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    color: var(--text-mid);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 600;
+    transition: all 0.18s;
+    margin: 0;
+}
+
+.dropdown-menu a:hover {
+    background: var(--blue-light);
+    color: var(--blue-deep);
+}
+
+.dropdown-menu a .menu-icon {
+    width: 30px; height: 30px;
+    background: var(--blue-pale);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.dropdown-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 6px 4px;
+}
+
+.dropdown-section-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    padding: 6px 14px 2px;
+}
 
 /* ===== HERO ===== */
 .hero {
@@ -408,8 +524,93 @@ body {
 .card h4 { margin-bottom: 10px; color: var(--text-dark); font-size: 17px; font-weight: 700; }
 .card p  { color: var(--text-soft); font-size: 14px; line-height: 1.7; }
 
-/* ===== SDG ===== */
-.sdg-section {
+/* ===== DOCTOR SECTION ===== */
+.doctor-section {
+    background: white;
+    padding: 100px 60px;
+    text-align: center;
+}
+
+.doctor-section h3 {
+    font-family: 'Merriweather', serif;
+    font-size: 32px;
+    margin-bottom: 14px;
+    color: var(--text-dark);
+}
+
+.doctor-section .sub {
+    color: var(--text-soft);
+    max-width: 540px;
+    margin: 0 auto 52px;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.doctor-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.doctor-card {
+    background: var(--blue-pale);
+    border-radius: 20px;
+    padding: 32px 24px;
+    text-align: left;
+    border: 1px solid var(--border);
+    text-decoration: none;
+    transition: all 0.3s;
+    display: block;
+    position: relative;
+    overflow: hidden;
+}
+
+.doctor-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--blue-mid), var(--accent));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+}
+
+.doctor-card:hover::before { transform: scaleX(1); }
+
+.doctor-card:hover {
+    background: var(--blue-light);
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(10,79,163,0.1);
+}
+
+.doctor-card .dc-icon {
+    width: 50px; height: 50px;
+    background: white;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+}
+
+.doctor-card h4 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+}
+
+.doctor-card p {
+    font-size: 13px;
+    color: var(--text-soft);
+    line-height: 1.6;
+}
+
+/* ===== IMPACT SECTION ===== */
+.impact-section {
     background: var(--blue-deep);
     padding: 100px 60px;
     text-align: center;
@@ -417,7 +618,7 @@ body {
     overflow: hidden;
 }
 
-.sdg-section::before {
+.impact-section::before {
     content: '';
     position: absolute;
     top: -150px; right: -150px;
@@ -426,65 +627,156 @@ body {
     border: 60px solid rgba(255,255,255,0.04);
 }
 
-.sdg-section .section-label { color: var(--accent); }
+.impact-section::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    border: 40px solid rgba(0,180,216,0.06);
+}
 
-.sdg-section h3 {
+.impact-section .section-label { color: var(--accent); }
+
+.impact-section h3 {
     font-family: 'Merriweather', serif;
     font-size: 32px;
     color: white;
     margin-bottom: 10px;
 }
 
-.sdg-section .sub {
+.impact-section .sub {
     color: rgba(255,255,255,0.55);
     max-width: 520px;
-    margin: 0 auto 52px;
+    margin: 0 auto 60px;
     font-size: 15px;
     line-height: 1.8;
 }
 
-.sdg-cards {
-    display: flex;
-    justify-content: center;
-    gap: 26px;
-    flex-wrap: wrap;
-    max-width: 900px;
+.impact-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    max-width: 960px;
+    margin: 0 auto 70px;
+    position: relative;
+    z-index: 2;
+}
+
+.stat-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px;
+    padding: 32px 24px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    background: rgba(255,255,255,0.12);
+    transform: translateY(-6px);
+    border-color: rgba(0,180,216,0.4);
+}
+
+.stat-number {
+    font-family: 'Merriweather', serif;
+    font-size: 40px;
+    font-weight: 900;
+    color: white;
+    line-height: 1;
+    margin-bottom: 6px;
+}
+
+.stat-number span {
+    color: var(--accent);
+}
+
+.stat-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.5px;
+    line-height: 1.5;
+}
+
+.impact-cta {
+    position: relative;
+    z-index: 2;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 24px;
+    padding: 48px 60px;
+    max-width: 700px;
     margin: 0 auto;
 }
 
-.sdg {
-    padding: 30px 28px;
-    border-radius: 20px;
-    width: 240px;
-    font-weight: 700;
-    font-size: 15px;
-    transition: 0.3s;
-    color: white;
-    text-align: left;
-}
-
-.sdg:hover { transform: translateY(-8px) scale(1.02); }
-
-.sdg-num {
+.impact-cta h4 {
     font-family: 'Merriweather', serif;
-    font-size: 42px;
+    font-size: 24px;
+    color: white;
+    margin-bottom: 12px;
     font-weight: 900;
-    opacity: 0.35;
-    line-height: 1;
-    margin-bottom: 10px;
 }
 
-.sdg-title {
-    font-size: 11px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    opacity: 0.7;
-    margin-bottom: 8px;
+.impact-cta p {
+    color: rgba(255,255,255,0.55);
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 28px;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
-.sdg3  { background: linear-gradient(135deg, #1a7a3c, #28a745); box-shadow: 0 10px 30px rgba(26,122,60,0.3); }
-.sdg8  { background: linear-gradient(135deg, #556b2f, #7cb342); box-shadow: 0 10px 30px rgba(85,107,47,0.3); }
-.sdg10 { background: linear-gradient(135deg, #c0392b, #e74c3c); box-shadow: 0 10px 30px rgba(192,57,43,0.3); }
+.impact-cta-buttons {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.cta-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    background: var(--accent);
+    color: white;
+    transition: all 0.3s;
+    box-shadow: 0 8px 24px rgba(0,180,216,0.35);
+}
+
+.cta-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 32px rgba(0,180,216,0.5);
+    background: #00c8f0;
+}
+
+.cta-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    background: transparent;
+    color: white;
+    border: 1.5px solid rgba(255,255,255,0.25);
+    transition: all 0.3s;
+}
+
+.cta-secondary:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(255,255,255,0.5);
+    transform: translateY(-3px);
+}
+
 
 /* ===== FOOTER ===== */
 .footer {
@@ -497,7 +789,25 @@ body {
     gap: 16px;
 }
 
-.footer-brand { font-family: 'Merriweather', serif; color: white; font-size: 14px; font-weight: 700; }
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.footer-brand-name {
+    font-family: 'Merriweather', serif;
+    color: white;
+    font-size: 15px;
+    font-weight: 900;
+}
+
+.footer-brand-sub {
+    font-size: 11px;
+    color: #3d5166;
+    letter-spacing: 0.5px;
+}
+
 .footer-copy  { color: #3d5166; font-size: 13px; }
 .footer-copy span { color: var(--accent); }
 
@@ -506,9 +816,10 @@ body {
     .hero-visual { display: none; }
     .hero-content h2 { font-size: 30px; }
     .why-section { grid-template-columns: 1fr; padding: 70px 24px; gap: 40px; }
-    .section, .sdg-section { padding: 70px 24px; }
+    .section, .sdg-section, .doctor-section { padding: 70px 24px; }
     .navbar { padding: 0 24px; }
     .footer { padding: 28px 24px; flex-direction: column; text-align: center; }
+    .dropdown-menu { right: auto; left: 0; }
 }
 </style>
 </head>
@@ -518,14 +829,45 @@ body {
 <div class="navbar">
     <div class="navbar-brand">
         <div class="brand-icon">🏥</div>
-        <h1>Digital Health Record System</h1>
+        <div class="navbar-brand-text">
+            <span class="brand-name">SwastAI</span>
+            <span class="brand-sub">Digital Health Record System</span>
+        </div>
     </div>
     <div class="nav-links">
         <a href="/user/create">Register</a>
         <a href="/user/find">Find</a>
         <a href="/user/update">Update</a>
         <a href="/user/delete">Delete</a>
-        <a href="/FirstAidModel" class="nav-cta">First Aid Assistant</a>
+
+        <!-- Doctor Dropdown -->
+        <div class="dropdown">
+            <button class="dropdown-toggle">
+                👨‍⚕️ Register as Doctor <span class="chevron">▾</span>
+            </button>
+            <div class="dropdown-menu">
+                <div class="dropdown-section-label">Doctor Portal</div>
+                <a href="/doctor/create">
+                    <span class="menu-icon">➕</span>
+                    Register Doctor
+                </a>
+                <a href="/doctor/find">
+                    <span class="menu-icon">🔍</span>
+                    Find Doctor
+                </a>
+                <div class="dropdown-divider"></div>
+                <a href="/doctor/update">
+                    <span class="menu-icon">✏️</span>
+                    Update Profile
+                </a>
+                <a href="/doctor/delete">
+                    <span class="menu-icon">🗑️</span>
+                    Delete Profile
+                </a>
+            </div>
+        </div>
+
+        <a href="/FirstAidModel" class="nav-cta">⚕️ First Aid Assistant</a>
     </div>
 </div>
 
@@ -538,7 +880,7 @@ body {
         </div>
         <h2>Healthcare for Every <em>Migrant Worker</em> in Maharashtra</h2>
         <p>
-            A secure, centralized digital platform ensuring migrant workers receive 
+            SwastAI — a secure, centralized digital platform ensuring migrant workers receive 
             continuous, equitable, and dignified medical care — wherever they are across the state.
         </p>
         <div class="hero-buttons">
@@ -583,7 +925,7 @@ body {
             leave them without the care they deserve.
         </p>
         <p>
-            This platform gives every worker a persistent, portable digital health identity — 
+            SwastAI gives every worker a persistent, portable digital health identity — 
             accessible across hospitals, clinics, and wellness centers statewide.
         </p>
     </div>
@@ -644,33 +986,76 @@ body {
     </div>
 </div>
 
-<!-- SDG -->
-<div class="sdg-section">
-    <div class="section-label">Our Mission Alignment</div>
-    <h3>Aligned with Sustainable Development Goals</h3>
-    <p class="sub">Built to directly advance the UN's global framework for a healthier, more equitable world.</p>
-    <div class="sdg-cards">
-        <div class="sdg sdg3">
-            <div class="sdg-num">3</div>
-            <div class="sdg-title">SDG Goal</div>
-            Good Health & Well-being
+<!-- DOCTOR PORTAL SECTION -->
+<div class="doctor-section">
+    <div class="section-label">For Healthcare Providers</div>
+    <h3>Doctor Portal</h3>
+    <p class="sub">SwastAI connects verified medical professionals with migrant worker records for seamless, accountable care.</p>
+    <div class="doctor-cards">
+        <a href="/doctor/create" class="doctor-card">
+            <div class="dc-icon">➕</div>
+            <h4>Register Doctor</h4>
+            <p>Onboard verified medical professionals and link them to the SwastAI network.</p>
+        </a>
+        <a href="/doctor/find" class="doctor-card">
+            <div class="dc-icon">🔍</div>
+            <h4>Find Doctor</h4>
+            <p>Search registered doctors by name, specialty, or location across Maharashtra.</p>
+        </a>
+        <a href="/doctor/update" class="doctor-card">
+            <div class="dc-icon">✏️</div>
+            <h4>Update Profile</h4>
+            <p>Keep doctor credentials, specializations, and contact details current and accurate.</p>
+        </a>
+        <a href="/doctor/delete" class="doctor-card">
+            <div class="dc-icon">🗑️</div>
+            <h4>Delete Profile</h4>
+            <p>Securely remove a doctor's registration from the platform when required.</p>
+        </a>
+    </div>
+</div>
+
+<!-- IMPACT SECTION -->
+<div class="impact-section">
+    <div class="section-label">The Problem We're Solving</div>
+    <h3>Real People. Real Stakes.</h3>
+    <p class="sub">Behind every record is a worker far from home. Here's the scale of the challenge SwastAI was built to address.</p>
+
+    <div class="impact-stats">
+        <div class="stat-card">
+            <div class="stat-number">35<span>L+</span></div>
+            <div class="stat-label">Migrant workers in Maharashtra without formal health coverage</div>
         </div>
-        <div class="sdg sdg8">
-            <div class="sdg-num">8</div>
-            <div class="sdg-title">SDG Goal</div>
-            Decent Work & Economic Growth
+        <div class="stat-card">
+            <div class="stat-number">1<span>in3</span></div>
+            <div class="stat-label">Workers who lose medical history when changing worksites</div>
         </div>
-        <div class="sdg sdg10">
-            <div class="sdg-num">10</div>
-            <div class="sdg-title">SDG Goal</div>
-            Reduced Inequalities
+        <div class="stat-card">
+            <div class="stat-number">72<span>%</span></div>
+            <div class="stat-label">Report language barriers when accessing public health facilities</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">0</div>
+            <div class="stat-label">Centralised platforms for portable migrant health records — until now</div>
+        </div>
+    </div>
+
+    <div class="impact-cta">
+        <h4>Join the SwastAI Network</h4>
+        <p>Whether you're a healthcare worker, facility administrator, or policy maker — you can help close the gap. Register workers, onboard doctors, and build a healthier Maharashtra together.</p>
+        <div class="impact-cta-buttons">
+            <a href="/user/create" class="cta-primary">➕ Register a Worker</a>
+            <a href="/doctor/create" class="cta-secondary">👨‍⚕️ Register as Doctor</a>
         </div>
     </div>
 </div>
 
 <!-- FOOTER -->
 <div class="footer">
-    <div class="footer-brand">🏥 Digital Health Record System</div>
+    <div class="footer-brand">
+        <span class="footer-brand-name">🏥 SwastAI</span>
+        <span class="footer-brand-sub">Digital Health Record System</span>
+    </div>
     <div class="footer-copy">© 2026 <span>Maharashtra Initiative</span> · All rights reserved</div>
 </div>
 
