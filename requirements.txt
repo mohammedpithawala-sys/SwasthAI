@@ -12,10 +12,10 @@ langchain-openai
 sentence-transformers 
 pypdf
 python-dotenv
-langchain-cohere cohere
+langchain-cohere 
+cohere
 pinecone
 langchain-text-splitters
 langchain-pinecone
 langchain-huggingface 
-sentence-transformers
 fastapi-mail
