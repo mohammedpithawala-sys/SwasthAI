@@ -19,9 +19,8 @@
 <h2> Tech Stack</h2>
 <ul>
 <li><b>Backend Framework:</b> FastAPI</li>
-<li><b>Database:</b> SQLite / PostgreSQL</li>
+<li><b>Database:</b>SQLite</li>
 <li><b>ORM:</b> SQLAlchemy</li>
-<li><b>Authentication:</b> JWT / OAuth2 (if implemented)</li>
 <li><b>Real-time Communication:</b> WebSockets</li>
 <li><b>Vector Database:</b> Pinecone</li>
 <li><b>RAG Framework:</b> LangChain</li>
