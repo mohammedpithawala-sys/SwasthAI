@@ -8,15 +8,22 @@ from db import db_doctor
 from fastapi_mail import FastMail, MessageSchema, ConnectionConfig
 from fastapi import HTTPException
 from db.hash import Hash
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+
+username = os.getenv("EMAIL_USER")
+password = os.getenv("EMAIL_PASSWORD")
 
 router = APIRouter()
 
 templates = Jinja2Templates(directory="templates")
 
 conf = ConnectionConfig(
-    MAIL_USERNAME="", 
-    MAIL_PASSWORD="",
-    MAIL_FROM="",
+    MAIL_USERNAME=username, 
+    MAIL_PASSWORD=password,
+    MAIL_FROM=username,
     MAIL_PORT=587,
     MAIL_SERVER="smtp.gmail.com",
     MAIL_STARTTLS=True,
