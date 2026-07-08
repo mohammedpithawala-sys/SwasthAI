@@ -101,6 +101,14 @@ body {
 
 .nav-links a.nav-cta:hover { background: var(--blue-deep); }
 
+.nav-links a.nav-book {
+    background: var(--accent);
+    color: white;
+    margin-left: 8px;
+}
+
+.nav-links a.nav-book:hover { background: #00c8f0; }
+
 /* ===== DROPDOWN ===== */
 .dropdown {
     position: relative;
@@ -341,6 +349,18 @@ body {
     border-color: var(--blue-mid);
     transform: translateY(-3px);
     box-shadow: 0 8px 24px rgba(10,79,163,0.1);
+}
+
+.book-btn {
+    background: var(--accent);
+    color: white;
+    box-shadow: 0 8px 30px rgba(0,180,216,0.35);
+}
+
+.book-btn:hover {
+    background: #00c8f0;
+    transform: translateY(-3px);
+    box-shadow: 0 14px 40px rgba(0,180,216,0.45);
 }
 
 /* Hero visual cards */
@@ -867,6 +887,7 @@ body {
             </div>
         </div>
 
+        <a href="/book" class="nav-book">📅 Book Appointment</a>
         <a href="/FirstAidModel" class="nav-cta">⚕️ First Aid Assistant</a>
     </div>
 </div>
@@ -886,6 +907,7 @@ body {
         <div class="hero-buttons">
             <a href="/user/create" class="primary-btn">➕ Register Worker</a>
             <a href="/user/find" class="secondary-btn">🔍 Search Record</a>
+            <a href="/book" class="book-btn">📅 Book Appointment</a>
         </div>
     </div>
 
@@ -1045,6 +1067,7 @@ body {
         <p>Whether you're a healthcare worker, facility administrator, or policy maker — you can help close the gap. Register workers, onboard doctors, and build a healthier Maharashtra together.</p>
         <div class="impact-cta-buttons">
             <a href="/user/create" class="cta-primary">➕ Register a Worker</a>
+            <a href="/book" class="cta-primary">📅 Book Appointment</a>
             <a href="/doctor/create" class="cta-secondary">👨‍⚕️ Register as Doctor</a>
         </div>
     </div>
